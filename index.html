@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio profesional de Sebastián Ríos - Desarrollador de Software con experiencia en Python, JavaScript, bases de datos, desarrollo web y soluciones tecnológicas innovadoras." />
+  <title>Sebastián Ríos | Desarrollador de Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #050b14;
+      --bg-card: #0f172ad9;
+      --surface: #111827;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --secondary: #8b5cf6;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, var(--bg-dark) 0%, #071120 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Fondo con efecto de grid sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 1px 1px, rgba(59,130,246,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 11, 20, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: white;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-4px);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff, var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Grids */
+    .skills-grid,
+    .projects-grid,
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .skill-category h3 {
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .skill-tag {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .skill-tag:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .tech {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(16, 185, 129, 0.15);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--success);
+      margin-top: 0.5rem;
+    }
+
+    details summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details summary i {
+      transition: transform 0.2s ease;
+    }
+    details[open] summary i {
+      transform: rotate(90deg);
+    }
+    .responsibilities-list {
+      list-style: none;
+      margin-top: 0.8rem;
+      padding-left: 0.5rem;
+    }
+    .responsibilities-list li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .responsibilities-list li i {
+      color: var(--success);
+      margin-top: 0.2rem;
+    }
+
+    /* Timeline */
+    .timeline-item {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 1.5rem;
+      width: 2px;
+      height: calc(100% + 1rem);
+      background: linear-gradient(to bottom, var(--primary), transparent);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 1rem;
+        right: 1rem;
+        background: rgba(5, 11, 20, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .section {
+        padding: 3rem 0;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glow-text {
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="nav">
+        <div class="logo">
+          <div class="logo-icon">SR</div>
+          <span class="logo-text">Sebastián Ríos</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section - General Developer -->
+    <section class="section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <i class="fas fa-code"></i>
+            <span>Desarrollador de Software</span>
+          </div>
+          <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem;">
+             <span class="glow-text">Sebastian Ríos </span><br>Ingeniero Informático
+          </h1>
+          <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1.5rem;">
+            Ingeniero de Software apasionado por el desarrollo backend, frontend y la creación de aplicaciones funcionales. 
+            Experiencia en Python, JavaScript, bases de datos SQL y desarrollo de sistemas escalables.
+          </p>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="#proyectos" class="btn btn-primary"><i class="fas fa-rocket"></i> Ver proyectos</a>
+            <a href="#contacto" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contáctame</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><div class="stat-number">1+ año</div><div>Experiencia profesional</div></div>
+            <div class="stat-item"><div class="stat-number">3+</div><div>Proyectos destacados</div></div>
+            <div class="stat-item"><div class="stat-number">Python/SQL</div><div>Stack principal</div></div>
+          </div>
+        </div>
+        <div class="card" style="background: linear-gradient(145deg, rgba(15,23,42,0.8), rgba(5,11,20,0.9));">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div><h3 style="font-size: 1.3rem;">Sebastián Ríos</h3><p style="color: var(--primary);">Software Engineer</p></div>
+            <div style="background: rgba(16,185,129,0.15); padding: 0.4rem 1rem; border-radius: 40px;"><i class="fas fa-circle" style="color: var(--success); font-size: 0.6rem;"></i> Disponible</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-md);">
+              <i class="fas fa-briefcase" style="color: var(--primary);"></i>
+              <div><strong>Experiencia reciente</strong><br>Ingenio Audio Visual · 2025-2026</div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-md);">
+              <i class="fas fa-laptop-code" style="color: var(--primary);"></i>
+              <div><strong>Especialidades</strong><br>Desarrollador de Software</div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center; padding: 0.8rem; background: rgba(255,255,255,0.02); border-radius: var(--radius-md);">
+              <i class="fas fa-phone" style="color: var(--primary);"></i>
+              <div><strong>Contacto</strong><br><a href="tel:3052258204" style="color: var(--primary);">+57 3052258204</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí - Perfil general -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><i class="fas fa-user"></i> Conóceme</div>
+          <h2>Apasionado por crear tecnología con propósito</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;">
+          <div class="card">
+            <i class="fas fa-code" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+            <h3>Desarrollador</h3>
+            <p style="color: var(--text-secondary);">Construyo aplicaciones web completas, desde el backend robusto con Python y Node.js hasta interfaces frontend modernas con JavaScript y frameworks. Enfoque en código limpio, escalable y mantenible.</p>
+          </div>
+          <div class="card">
+            <i class="fas fa-database" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+            <h3>Bases de datos y APIs</h3>
+            <p style="color: var(--text-secondary);">Diseño esquemas de bases de datos relacionales y no relacionales, optimizo consultas SQL y desarrollo APIs RESTful para conectar servicios de manera eficiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades - Amplio espectro -->
+    <section class="section" id="habilidades">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><i class="fas fa-cogs"></i> Stack tecnológico</div>
+          <h2>Herramientas y tecnologías</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="card skill-category">
+            <h3><i class="fab fa-python"></i> Backend</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Python</span><span class="skill-tag">Django</span>
+              <span class="skill-tag">Node.js</span><span class="skill-tag">java</span>
+            </div>
+          </div>
+          <div class="card skill-category">
+            <h3><i class="fas fa-globe"></i> Frontend</h3>
+            <div class="skill-items">
+              <span class="skill-tag">JavaScript</span><span class="skill-tag">HTML5/CSS3</span>
+              <span class="skill-tag">CSS </span>
+            </div>
+          </div>
+          <div class="card skill-category">
+            <h3><i class="fas fa-database"></i> Bases de Datos</h3>
+            <div class="skill-items">
+              <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span>
+              <span class="skill-tag">SQLite</span><span class="skill-tag">SQL</span>
+            </div>
+          </div>
+          <div class="card skill-category">
+            <h3><i class="fas fa-tools"></i> Herramientas</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Git/GitHub</span><span class="skill-tag">Docker</span><span class="skill-tag">Postman</span>
+              <span class="skill-tag">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencia laboral -->
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><i class="fas fa-briefcase"></i> Trayectoria profesional</div>
+          <h2>Experiencia laboral</h2>
+        </div>
+        <div class="timeline-item card" style="background: rgba(15,23,42,0.5);">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem;">
+            <h3>Desarrollador de Software</h3>
+            <span style="color: var(--primary);"><i class="far fa-calendar"></i> 2025 - 2026</span>
+          </div>
+          <p style="color: var(--primary); margin-bottom: 1rem;">Ingenio Audio Visual</p>
+          <ul style="list-style: none; color: var(--text-secondary);">
+            <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Desarrollo y mantenimiento de aplicaciones web con Python y JavaScript.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Gestión de bases de datos SQL para almacenamiento y consulta de información.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Implementación de funcionalidades backend y consumo de APIs externas.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i> Colaboración en el diseño de interfaces de usuario y experiencia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos destacados - Con tus 3 proyectos reales -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><i class="fas fa-microchip"></i> Portafolio</div>
+          <h2>Proyectos destacados</h2>
+          <p style="color: var(--text-secondary); max-width: 700px; margin: 1rem auto 0;">Una selección de mis trabajos más relevantes, donde aplico tecnologías modernas para resolver problemas reales.</p>
+        </div>
+        <div class="projects-grid">
+          <!-- Asistente por Comandos de Voz -->
+          <div class="card">
+            <div class="project-header">
+              <div>
+                <h3>Asistente por Comandos de Voz</h3>
+                <div class="project-badge"><i class="fas fa-microphone"></i> Funciona como Alexa</div>
+              </div>
+              <div class="project-icon"><i class="fas fa-microphone-alt"></i></div>
+            </div>
+            <p>Asistente virtual estilo Alexa que reconoce comandos de voz y ejecuta acciones automatizadas. Reproduce música y videos en YouTube, dice la hora y fecha actual, y responde a instrucciones básicas.</p>
+            <div class="tech-stack">
+              <span class="tech">Python</span>
+              <span class="tech">speech_recognition</span>
+              <span class="tech">pyttsx3</span>
+              <span class="tech">pywhatkit</span>
+            </div>
+            <details>
+              <summary><i class="fas fa-chevron-right"></i> Ver responsabilidades</summary>
+              <ul class="responsibilities-list">
+                <li><i class="fas fa-check-circle"></i> Diseño de la lógica de reconocimiento de voz</li>
+                <li><i class="fas fa-check-circle"></i> Integración de speech_recognition y pyttsx3</li>
+                <li><i class="fas fa-check-circle"></i> Programación de comandos personalizados con pywhatkit</li>
+                <li><i class="fas fa-check-circle"></i> Control multimedia y búsquedas automatizadas en YouTube</li>
+              </ul>
+            </details>
+          </div>
+
+          <!-- Análisis de Datos COVID-19 -->
+          <div class="card">
+            <div class="project-header">
+              <div>
+                <h3>Análisis de Datos COVID-19</h3>
+                <div class="project-badge"><i class="fas fa-chart-line"></i> Ciencia de Datos</div>
+              </div>
+              <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+            </div>
+            <p>Proyecto de ciencia de datos que procesa y visualiza información epidemiológica para identificar patrones y tendencias. Incluye limpieza de datos, visualizaciones interactivas y almacenamiento estructurado.</p>
+            <div class="tech-stack">
+              <span class="tech">Python</span>
+              <span class="tech">Pandas</span>
+              <span class="tech">Plotly</span>
+              <span class="tech">SQL</span>
+            </div>
+            <details>
+              <summary><i class="fas fa-chevron-right"></i> Ver responsabilidades</summary>
+              <ul class="responsibilities-list">
+                <li><i class="fas fa-check-circle"></i> Recolección y limpieza de datos con Pandas</li>
+                <li><i class="fas fa-check-circle"></i> Visualizaciones interactivas con Plotly para identificar patrones</li>
+                <li><i class="fas fa-check-circle"></i> Diseño de estructura de almacenamiento en SQL</li>
+                <li><i class="fas fa-check-circle"></i> Implementación de filtros interactivos para facilitar el análisis</li>
+              </ul>
+            </details>
+          </div>
+
+          <!-- Analizador Climático -->
+          <div class="card">
+            <div class="project-header">
+              <div>
+                <h3>Analizador Climático</h3>
+                <div class="project-badge"><i class="fas fa-cloud-sun-rain"></i> Machine Learning</div>
+              </div>
+              <div class="project-icon"><i class="fas fa-cloud-sun-rain"></i></div>
+            </div>
+            <p>Procesamiento de datos climáticos históricos (1000+ registros) con visualización de tendencias de temperatura y humedad. Implementación de modelo predictivo con regresión lineal.</p>
+            <div class="tech-stack">
+              <span class="tech">Python</span>
+              <span class="tech">Pandas</span>
+              <span class="tech">Scikit-learn</span>
+              <span class="tech">SQL</span>
+            </div>
+            <div style="display: flex; gap: 1rem; margin: 0.5rem 0 0.5rem 0; flex-wrap: wrap;">
+              <span style="background: rgba(16,185,129,0.15); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem;"><i class="fas fa-chart-line"></i> Precisión: 82%</span>
+              <span style="background: rgba(59,130,246,0.15); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem;"><i class="fas fa-database"></i> 1000+ registros</span>
+            </div>
+            <details>
+              <summary><i class="fas fa-chevron-right"></i> Ver responsabilidades</summary>
+              <ul class="responsibilities-list">
+                <li><i class="fas fa-check-circle"></i> Visualización de tendencias de temperatura y humedad</li>
+                <li><i class="fas fa-check-circle"></i> Predicciones con regresión lineal (precisión 82%)</li>
+                <li><i class="fas fa-check-circle"></i> Procesamiento de 1000+ registros históricos</li>
+                <li><i class="fas fa-check-circle"></i> Consulta e integración con base de datos SQL</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formación -->
+    <section class="section" id="formacion">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><i class="fas fa-graduation-cap"></i> Formación académica</div>
+          <h2>Educación y certificaciones</h2>
+        </div>
+        <div class="courses-grid">
+          <div class="card"><i class="fas fa-laptop-code fa-2x" style="color: var(--primary);"></i><h3>Ingeniería Informática</h3><p>Universidad · En curso</p></div>
+          <div class="card"><i class="fab fa-python fa-2x" style="color: var(--primary);"></i><h3>Python Essentials</h3><p>Cisco Networking Academy, 2024</p></div>
+          <div class="card"><i class="fab fa-js fa-2x" style="color: var(--primary);"></i><h3>JavaScript Moderno</h3><p>ES6+, Async/Await, APIs</p></div>
+          <div class="card"><i class="fas fa-database fa-2x" style="color: var(--primary);"></i><h3>SQL Avanzado</h3><p>Optimización de consultas y diseño de BD</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><i class="fas fa-envelope"></i> Conectemos</div>
+          <h2>¿Tienes un proyecto en mente?</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Información de contacto</h3>
+            <div class="contact-info-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div><strong>Teléfono</strong><br><a href="tel:3052258204" style="color: var(--primary);">+57 3052258204</a></div></div>
+            <div class="contact-info-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><strong>Email</strong><br><span>sebastianrios026@gmail.com</span></div></div>
+            <div class="contact-info-item"><div class="contact-icon"><i class="fab fa-github"></i></div><div><strong>GitHub</strong><br><a href="#" style="color: var(--primary);">https://github.com/SebastianRios1504</a></div></div>
+            <div class="contact-info-item"><div class="contact-icon"><i class="fab fa-linkedin"></i></div><div><strong>LinkedIn</strong><br><a href="#" style="color: var(--primary);">https://www.linkedin.com/in/sebastian-rios-quintero/</a></div></div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>© 2026 Sebastián Ríos · Desarrollador de Software</div>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#" style="color: var(--text-secondary);"><i class="fab fa-github fa-lg"></i></a>
+          <a href="#" style="color: var(--text-secondary);"><i class="fab fa-linkedin fa-lg"></i></a>
+          <a href="#" style="color: var(--text-secondary);"><i class="fab fa-twitter fa-lg"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      toggle.innerHTML = nav.classList.contains('open') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+  </script>
+</body>
+</html>
